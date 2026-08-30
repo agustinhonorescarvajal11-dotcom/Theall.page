@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mi Página</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: white;
+}
+
+/* ENCABEZADO */
+
+header {
+    background: linear-gradient(135deg, #ff0055, #8a00ff);
+    padding: 30px 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+
+/* MENÚ */
+
+nav {
+    background: #1c1c1c;
+    padding: 15px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 7px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+
+/* INICIO */
+
+.inicio {
+    text-align: center;
+    padding: 70px 20px;
+}
+
+.inicio h2 {
+    font-size: 40px;
+}
+
+.inicio p {
+    color: #ccc;
+    font-size: 18px;
+}
+
+
+/* BOTONES */
+
+button {
+    background: #ff0055;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+
+/* TARJETAS */
+
+.tarjetas {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 30px 20px;
+    flex-wrap: wrap;
+}
+
+.tarjeta {
+    background: #222;
+    padding: 25px;
+    width: 280px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 5px 20px #000;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-5px);
+}
+
+.tarjeta h3 {
+    color: #ff3377;
+}
+
+
+/* SECCIONES */
+
+.seccion {
+    padding: 60px 20px;
+    text-align: center;
+    background: #181818;
+}
+
+.seccion h2 {
+    font-size: 32px;
+}
+
+
+/* SPOTIFY */
+
+.spotify {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 14px 25px;
+    background: #1DB954;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+}
+
+
+/* COMUNIDAD */
+
+.comunidad {
+    padding: 60px 20px;
+    text-align: center;
+    background: #181818;
+}
+
+.publicar {
+    max-width: 500px;
+    margin: auto;
+}
+
+input,
+textarea {
+    width: 100%;
+    margin: 8px 0;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #292929;
+    color: white;
+    font-size: 16px;
+}
+
+textarea {
+    height: 120px;
+    resize: none;
+}
+
+
+/* PUBLICACIONES */
+
+.publicacion {
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #252525;
+    border-radius: 15px;
+    text-align: left;
+    box-shadow: 0 3px 10px #000;
+}
+
+.publicacion h3 {
+    color: #ff3377;
+}
+
+
+/* CHAT */
+
+#chat {
+    max-width: 600px;
+    margin: 30px auto;
+}
+
+.mensaje-chat {
+    background: #252525;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 15px;
+    text-align: left;
+}
+
+.mensaje-chat strong {
+    color: #ff3377;
+}
+
+.mensaje-chat p {
+    margin-bottom: 0;
+    color: #ddd;
+}
+
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    background: #080808;
+    color: #aaa;
+}
+
+
+/* CELULAR */
+
+@media (max-width: 600px) {
+
+    header h1 {
+        font-size: 26px;
+    }
+
+    nav a {
+        font-size: 14px;
+        margin: 5px;
+    }
+
+    .inicio h2 {
+        font-size: 32px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- ENCABEZADO -->
+
+<header>
+
+    <h1>🌈 MI PÁGINA</h1>
+
+</header>
+
+
+<!-- MENÚ -->
+
+<nav>
+
+    <a href="#inicio">🏠 Inicio</a>
+
+    <a href="#sobre">👤 Sobre mí</a>
+
+    <a href="#gente">💬 Conocer gente</a>
+
+    <a href="#comunidad">🌎 Comunidad</a>
+
+    <a href="#contacto">📩 Contacto</a>
+
+</nav>
+
+
+<!-- INICIO -->
+
+<section class="inicio" id="inicio">
+
+    <h2>¡Bienvenido! 🚀</h2>
+
+    <p>
+        Esta es mi página creada desde mi celular.
+    </p>
+
+    <button onclick="caiste()">
+        Presióname 😎
+    </button>
+
+    <p id="mensaje"></p>
+
+</section>
+
+
+<!-- TARJETAS PRINCIPALES -->
+
+<section id="sobre">
+
+    <div class="tarjetas">
+
+
+        <!-- JUEGOS -->
+
+        <div class="tarjeta" onclick="mostrarJuegos()">
+
+            <h3>🎮 Juegos</h3>
+
+            <p>
+                Mi colección de juegos favoritos.
+            </p>
+
+        </div>
+
+
+        <!-- CANTANTE -->
+
+        <div class="tarjeta" onclick="mostrarKuina()">
+
+            <h3>🎤 Cantante favorito</h3>
+
+            <p>
+                Mi cantante favorito.
+            </p>
+
+        </div>
+
+
+        <!-- MÚSICA -->
+
+        <div class="tarjeta" onclick="mostrarYoyoyo()">
+
+            <h3>🎵 Música</h3>
+
+            <p>
+                Mi música favorita.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- JUEGOS -->
+
+<section id="listaJuegos" class="seccion" style="display:none;">
+
+    <h2>🎮 Mi colección de juegos</h2>
+
+    <div class="tarjetas">
+
+
+        <div class="tarjeta">
+
+            <h3>🟥 Roblox</h3>
+
+            <p>
+                Juega, crea y descubre mundos.
+            </p>
+
+            <button onclick="alert('¡Roblox! 🎮')">
+                Ver juego
+            </button>
+
+        </div>
+
+
+        <div class="tarjeta">
+
+            <h3>🟩 Minecraft</h3>
+
+            <p>
+                Construye, explora y sobrevive.
+            </p>
+
+            <button onclick="alert('¡Minecraft! ⛏️')">
+                Ver juego
+            </button>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- KUINA -->
+
+<section id="kuina" class="seccion" style="display:none;">
+
+    <h2>🎤 Kuina</h2>
+
+    <div class="tarjeta" style="margin:auto;">
+
+        <h3>❤️ KUINA</h3>
+
+        <p>
+            Mi cantante favorito.
+        </p>
+
+        <p>
+            ⭐ Artista favorito
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- YOYOYO -->
+
+<section id="yoyoyo" class="seccion" style="display:none;">
+
+    <h2>🎵 Yoyoyo</h2>
+
+    <div class="tarjeta" style="margin:auto;">
+
+        <h3>🎤 KUINA & Ovyze</h3>
+
+        <p>
+            🎶 Yoyoyo
+        </p>
+
+        <p>
+            Una de mis canciones favoritas ❤️
+        </p>
+
+        <a
+            class="spotify"
+            href="https://open.spotify.com/track/37j9MRs8DD7SJ9yaduIM0M"
+            target="_blank"
+        >
+            ▶️ Escuchar en Spotify
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- CONOCER GENTE -->
+
+<section class="comunidad" id="gente">
+
+    <h2>💬 Conocer gente</h2>
+
+    <p>
+        Conversa con la comunidad y conoce personas nuevas 🌎
+    </p>
+
+
+    <div class="publicar">
+
+        <input
+            type="text"
+            id="nombreChat"
+            placeholder="Tu nombre o apodo"
+            maxlength="20"
+        >
+
+
+        <textarea
+            id="mensajeChat"
+            placeholder="Escribe un mensaje..."
+            maxlength="200"
+        ></textarea>
+
+
+        <button onclick="enviarMensaje()">
+            💬 Enviar
+        </button>
+
+    </div>
+
+
+    <div id="chat"></div>
+
+
+    <p style="color:#888; font-size:13px;">
+
+        🔒 No compartas tu dirección, teléfono,
+        colegio, contraseñas ni otros datos personales.
+
+    </p>
+
+</section>
+
+
+<!-- COMUNIDAD -->
+
+<section class="comunidad" id="comunidad">
+
+    <h2>🌎 Comunidad</h2>
+
+    <p>
+        Comparte algo con la comunidad
+    </p>
+
+
+    <div class="publicar">
+
+        <input
+            type="text"
+            id="nombre"
+            placeholder="Tu nombre"
+            maxlength="20"
+        >
+
+
+        <textarea
+            id="publicacion"
+            placeholder="¿Qué quieres compartir?"
+            maxlength="300"
+        ></textarea>
+
+
+        <button onclick="publicar()">
+            📢 Publicar
+        </button>
+
+    </div>
+
+
+    <div id="publicaciones"></div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer id="contacto">
+
+    <p>
+        © 2026 Mi Página Web
+    </p>
+
+    <p>
+        Hecho desde Chile 🇨🇱
+    </p>
+
+</footer>
+
+
+<script>
+
+
+/* BROMA */
+
+function caiсте() {
+
+    document.getElementById("mensaje").innerHTML =
+        "💨 ¡CAÍSTE! 💀";
+
+    reproducirPedo();
+
+}
+
+
+function reproducirPedo() {
+
+    let audio = new Audio(
+        "https://www.myinstants.com/media/sounds/fart-with-reverb.mp3"
+    );
+
+    audio.play();
+
+}
+
+
+/* JUEGOS */
+
+function mostrarJuegos() {
+
+    let juegos =
+        document.getElementById("listaJuegos");
+
+    juegos.style.display = "block";
+
+    juegos.scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+
+/* KUINA */
+
+function mostrarKuina() {
+
+    let kuina =
+        document.getElementById("kuina");
+
+    kuina.style.display = "block";
+
+    kuina.scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+
+/* YOYOYO */
+
+function mostrarYoyoyo() {
+
+    let yoyoyo =
+        document.getElementById("yoyoyo");
+
+    yoyoyo.style.display = "block";
+
+    yoyoyo.scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+
+/* CHAT */
+
+function enviarMensaje() {
+
+    let nombre =
+        document.getElementById("nombreChat").value.trim();
+
+    let mensaje =
+        document.getElementById("mensajeChat").value.trim();
+
+
+    if (nombre === "" || mensaje === "") {
+
+        alert(
+            "Escribe tu nombre y un mensaje po 😭"
+        );
+
+        return;
+
+    }
+
+
+    let nuevoMensaje =
+        document.createElement("div");
+
+
+    nuevoMensaje.className =
+        "mensaje-chat";
+
+
+    nuevoMensaje.innerHTML = `
+
+        <strong>👤 ${nombre}</strong>
+
+        <p>${mensaje}</p>
+
+    `;
+
+
+    document
+        .getElementById("chat")
+        .prepend(nuevoMensaje);
+
+
+    document.getElementById("nombreChat").value = "";
+
+    document.getElementById("mensajeChat").value = "";
+
+}
+
+
+/* COMUNIDAD */
+
+function publicar() {
+
+    let nombre =
+        document.getElementById("nombre").value.trim();
+
+    let texto =
+        document.getElementById("publicacion").value.trim();
+
+
+    if (nombre === "" || texto === "") {
+
+        alert(
+            "Completa todos los campos po 😭"
+        );
+
+        return;
+
+    }
+
+
+    let nuevaPublicacion =
+        document.createElement("div");
+
+
+    nuevaPublicacion.className =
+        "publicacion";
+
+
+    nuevaPublicacion.innerHTML = `
+
+        <h3>👤 ${nombre}</h3>
+
+        <p>${texto}</p>
+
+    `;
+
+
+    document
+        .getElementById("publicaciones")
+        .prepend(nuevaPublicacion);
+
+
+    document.getElementById("nombre").value = "";
+
+    document.getElementById("publicacion").value = "";
+
+}
+
+</script>
+
+
+</body>
+
+</html>
